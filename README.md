@@ -1,0 +1,163 @@
+# Playwright Automation Advanced
+
+**ITG QA Engineering Training Program · Week 12 · Module 22**
+
+## Project Overview
+
+This TypeScript project contains practical Playwright automation exercises completed during the ITG QA Engineering Training Program. It demonstrates network inspection, API response mocking, testing across desktop browsers, and screenshot capture.
+
+The repository currently contains completed work for Tasks 1–4. The remaining training activities are pending.
+
+## Training Objectives
+
+- Observe and analyze browser network requests and responses.
+- Simulate successful and failed API responses and block image requests.
+- Execute tests across Chromium, Firefox, and WebKit.
+- Capture full-page and element screenshots and preserve automatic failure evidence.
+- Continue with video recording, trace analysis, and mobile emulation in future tasks.
+
+## Technologies Used
+
+| Technology | Purpose |
+| --- | --- |
+| TypeScript | Test implementation and typed browser APIs |
+| Playwright Test | Test execution, assertions, routing, and reports |
+| Chromium, Firefox, WebKit | Desktop browser coverage |
+| Node.js and npm | Runtime and dependency management |
+| Git and GitHub | Version control and training evidence |
+
+The installed dependency versions are recorded in [package-lock.json](package-lock.json). Browser projects and shared options are defined in [playwright.config.ts](playwright.config.ts).
+
+## Project Structure
+
+```text
+.
+├── .gitignore
+├── README.md
+├── package.json
+├── package-lock.json
+├── playwright.config.ts
+├── tests/
+│   ├── example.spec.ts
+│   ├── network.spec.ts
+│   ├── mocking.spec.ts
+│   ├── screenshots.spec.ts
+│   ├── task1/
+│   │   └── network-analysis.spec.ts
+│   ├── task2/
+│   │   └── mocking-tasks.spec.ts
+│   ├── task3/
+│   │   ├── README.md
+│   │   ├── multi-browser-report.png
+│   │   └── multi-browser-report2.png
+│   └── task4/
+│       └── screenshots-tasks.spec.ts
+└── screenshots/
+    ├── screenshot.png
+    └── task4/
+        ├── homepage.png
+        ├── search-results.png
+        ├── product-page.png
+        ├── login-button.png
+        └── test-failed-1.png
+```
+
+Generated `node_modules/`, `test-results/`, and `playwright-report/` directories are excluded from version control. Selected screenshot evidence is preserved under `screenshots/` and `tests/task3/`.
+
+## Installation and Setup
+
+Install Node.js 20 or later, npm, and Git. Use an environment supported by the installed Playwright version, with any required browser system dependencies available.
+
+```bash
+git clone https://github.com/yahyaabualasab1/QA-Training-Playwright-Automation.git
+cd QA-Training-Playwright-Automation
+npm ci
+npx playwright install
+```
+
+On Linux environments that require browser system dependencies, use `npx playwright install --with-deps` instead of the final command.
+
+Tests that visit Playwright documentation, Sauce Demo, or Demo Web Shop require internet access. The Task 2 practical tests serve their demonstration pages and API responses through Playwright route mocks.
+
+## Test Execution Commands
+
+Run these commands from the project root. The project has no custom npm test scripts, so use the Playwright CLI directly.
+
+| Action | Command |
+| --- | --- |
+| Run the full current suite across all configured browsers | `npx playwright test` |
+| Run Chromium only | `npx playwright test --project=chromium` |
+| Run Firefox only | `npx playwright test --project=firefox` |
+| Run WebKit only | `npx playwright test --project=webkit` |
+| Run Task 1 on Chromium | `npx playwright test tests/network.spec.ts tests/task1/ --project=chromium` |
+| Run Task 2 on Chromium | `npx playwright test tests/mocking.spec.ts tests/task2/ --project=chromium` |
+| Run the three Task 2 practical tests | `npx playwright test tests/task2/ --project=chromium` |
+| Run Task 4 practical tests on Chromium | `npx playwright test tests/task4/ --project=chromium` |
+| Run the standalone manual screenshot example | `npx playwright test tests/screenshots.spec.ts --project=chromium` |
+| Run with a visible browser | `npx playwright test --project=chromium --headed` |
+| Open the latest local HTML report | `npx playwright show-report` |
+
+To run the eight tests per browser represented by the recorded Task 3 results, select the pre-Task 4 test files:
+
+```bash
+npx playwright test tests/example.spec.ts tests/network.spec.ts tests/mocking.spec.ts tests/task1/ tests/task2/
+```
+
+Task 3 uses the shared browser projects; its folder contains documentation and report screenshots rather than a separate test specification. Running the entire current suite also includes the later Task 4 screenshot tests and therefore has a different test count.
+
+## Training Progress
+
+- [x] **Task 1: Network Interception — Completed.** [Request and response logging](tests/network.spec.ts); [network analysis](tests/task1/network-analysis.spec.ts).
+- [x] **Task 2: Mocking API Responses — Completed.** [API mocking example](tests/mocking.spec.ts); [three practical mocking tests](tests/task2/mocking-tasks.spec.ts).
+- [x] **Task 3: Multi-Browser Testing — Completed.** [Results and evidence](tests/task3/README.md); [browser configuration](playwright.config.ts).
+- [x] **Task 4: Screenshots in Tests — Completed.** [Manual screenshot example](tests/screenshots.spec.ts); [practical screenshot tests](tests/task4/screenshots-tasks.spec.ts).
+- [ ] **Task 5: Video Recording — Pending.**
+- [ ] **Task 6: Trace Viewer — Pending.**
+- [ ] **Task 7: Mobile Emulation — Pending.**
+- [ ] **Final Practical Part — Pending.**
+- [ ] **Review Questions — Pending.**
+
+## Test Execution Results
+
+These are the recorded training results, not the output of a new execution performed for this documentation update.
+
+| Task | Recorded result |
+| --- | --- |
+| Task 1 — Network Interception | Network requests and responses were successfully recorded and analyzed. |
+| Task 2 — Mocking API Responses | All three practical mocking tests passed successfully: failed API response, successful login response, and image blocking. |
+| Task 3 — Multi-Browser Testing | All 24 test executions passed across Chromium, Firefox, and WebKit in **32.4 seconds**; **0 failed**. |
+| Task 4 — Screenshots in Tests | **2 tests passed and 1 intentionally failed in 10.6 seconds.** Manual and automatic screenshots were successfully saved. |
+
+Task 3 browser breakdown:
+
+| Browser | Passed | Failed |
+| --- | ---: | ---: |
+| Chromium | 8 | 0 |
+| Firefox | 8 | 0 |
+| WebKit | 8 | 0 |
+| **Total** | **24** | **0** |
+
+Task 3 evidence: [report overview](tests/task3/multi-browser-report.png) and [additional report results](tests/task3/multi-browser-report2.png).
+
+Task 4 evidence:
+
+- [Standalone manual screenshot](screenshots/screenshot.png)
+- [Homepage](screenshots/task4/homepage.png)
+- [Search results](screenshots/task4/search-results.png)
+- [Product page](screenshots/task4/product-page.png)
+- [Login button element](screenshots/task4/login-button.png)
+- [Automatic failure screenshot](screenshots/task4/test-failed-1.png)
+
+## Important Testing Notes
+
+**The intentionally failing Task 4 test is required to demonstrate automatic screenshots on failure. It is not an application defect.** The test deliberately expects the page title `Wrong Title`, which does not match the actual page title. The assertion remains intentionally incorrect.
+
+The shared configuration enables `screenshot: 'only-on-failure'`. Playwright writes automatic failure screenshots under the ignored `test-results/` directory; the existing Chromium failure screenshot was copied to `screenshots/task4/test-failed-1.png` as committed evidence.
+
+Commands that include the intentional failure return a failing test exit status. Running Task 4 across all three configured browsers can produce one intentional failure per browser; the recorded three-test Task 4 result is separate from the earlier 24-execution Task 3 run.
+
+Manual screenshot tests use fixed output paths. Running them again overwrites those files, and parallel browser executions can target the same paths. Use a single browser project when regenerating manual evidence.
+
+Execution times and live-site behavior can vary with network conditions, browser versions, and machine resources. Preserve the recorded results as historical training evidence.
+
+The existing `trace: 'on-first-retry'` setting does not mark Task 6 complete. Video recording and mobile emulation exercises, the final practical part, and review questions remain pending.
