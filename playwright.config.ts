@@ -39,6 +39,9 @@ export default defineConfig({
     /* Collect trace when retrying the failed test */
     trace: 'on-first-retry',
 
+    /* Task 4 - Automatic screenshot on failure */
+    screenshot: 'only-on-failure',
+
   },
 
   /* Task 3 - Configure projects for major browsers */
