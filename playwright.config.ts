@@ -1,3 +1,4 @@
+/// <reference types="node" />
 
 import { defineConfig, devices } from '@playwright/test';
 
@@ -41,6 +42,9 @@ export default defineConfig({
 
     /* Task 4 - Automatic screenshot on failure */
     screenshot: 'only-on-failure',
+
+    /* Task 5 - Video recording on failure */
+    video: 'retain-on-failure',
 
   },
 

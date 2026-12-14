@@ -4,9 +4,9 @@
 
 ## Project Overview
 
-This TypeScript project contains practical Playwright automation exercises completed during the ITG QA Engineering Training Program. It demonstrates network inspection, API response mocking, testing across desktop browsers, and screenshot capture.
+This TypeScript project contains practical Playwright automation exercises completed during the ITG QA Engineering Training Program. It demonstrates network inspection, API response mocking, testing across desktop browsers, screenshot capture, and video recording on failure.
 
-The repository currently contains completed work for Tasks 1–4. The remaining training activities are pending.
+The repository currently contains completed work for Tasks 1–5. The remaining training activities are pending.
 
 ## Training Objectives
 
@@ -14,7 +14,8 @@ The repository currently contains completed work for Tasks 1–4. The remaining 
 - Simulate successful and failed API responses and block image requests.
 - Execute tests across Chromium, Firefox, and WebKit.
 - Capture full-page and element screenshots and preserve automatic failure evidence.
-- Continue with video recording, trace analysis, and mobile emulation in future tasks.
+- Record video and retain it when a test fails.
+- Continue with trace analysis and mobile emulation in future tasks.
 
 ## Technologies Used
 
@@ -50,8 +51,11 @@ The installed dependency versions are recorded in [package-lock.json](package-lo
 │   │   ├── README.md
 │   │   ├── multi-browser-report.png
 │   │   └── multi-browser-report2.png
-│   └── task4/
-│       └── screenshots-tasks.spec.ts
+│   ├── task4/
+│   │   └── screenshots-tasks.spec.ts
+│   └── task5/
+│       ├── README.md
+│       └── video.webm
 └── screenshots/
     ├── screenshot.png
     └── task4/
@@ -62,7 +66,7 @@ The installed dependency versions are recorded in [package-lock.json](package-lo
         └── test-failed-1.png
 ```
 
-Generated `node_modules/`, `test-results/`, and `playwright-report/` directories are excluded from version control. Selected screenshot evidence is preserved under `screenshots/` and `tests/task3/`.
+Generated `node_modules/`, `test-results/`, and `playwright-report/` directories are excluded from version control. Selected screenshot evidence is preserved under `screenshots/` and `tests/task3/`, and the Task 5 recording is preserved under `tests/task5/`.
 
 ## Installation and Setup
 
@@ -93,6 +97,7 @@ Run these commands from the project root. The project has no custom npm test scr
 | Run Task 2 on Chromium | `npx playwright test tests/mocking.spec.ts tests/task2/ --project=chromium` |
 | Run the three Task 2 practical tests | `npx playwright test tests/task2/ --project=chromium` |
 | Run Task 4 practical tests on Chromium | `npx playwright test tests/task4/ --project=chromium` |
+| Reproduce the Task 5 recording with the intentional failure | `npx playwright test tests/task4/screenshots-tasks.spec.ts --project=chromium --grep "Intentional failure screenshot"` |
 | Run the standalone manual screenshot example | `npx playwright test tests/screenshots.spec.ts --project=chromium` |
 | Run with a visible browser | `npx playwright test --project=chromium --headed` |
 | Open the latest local HTML report | `npx playwright show-report` |
@@ -111,7 +116,7 @@ Task 3 uses the shared browser projects; its folder contains documentation and r
 - [x] **Task 2: Mocking API Responses — Completed.** [API mocking example](tests/mocking.spec.ts); [three practical mocking tests](tests/task2/mocking-tasks.spec.ts).
 - [x] **Task 3: Multi-Browser Testing — Completed.** [Results and evidence](tests/task3/README.md); [browser configuration](playwright.config.ts).
 - [x] **Task 4: Screenshots in Tests — Completed.** [Manual screenshot example](tests/screenshots.spec.ts); [practical screenshot tests](tests/task4/screenshots-tasks.spec.ts).
-- [ ] **Task 5: Video Recording — Pending.**
+- [x] **Task 5: Video Recording — Completed.** [Task 5 implementation and verification](tests/task5/README.md) and [recorded video](tests/task5/video.webm).
 - [ ] **Task 6: Trace Viewer — Pending.**
 - [ ] **Task 7: Mobile Emulation — Pending.**
 - [ ] **Final Practical Part — Pending.**
@@ -127,6 +132,7 @@ These are the recorded training results, not the output of a new execution perfo
 | Task 2 — Mocking API Responses | All three practical mocking tests passed successfully: failed API response, successful login response, and image blocking. |
 | Task 3 — Multi-Browser Testing | All 24 test executions passed across Chromium, Firefox, and WebKit in **32.4 seconds**; **0 failed**. |
 | Task 4 — Screenshots in Tests | **2 tests passed and 1 intentionally failed in 10.6 seconds.** Manual and automatic screenshots were successfully saved. |
+| Task 5 — Video Recording | The Chromium test intentionally failed in **7.8 seconds**. The expected title was `Wrong Title` and the actual title was `Swag Labs`. The screenshot and video were saved successfully. The **7.32-second WebM** recording at **800 × 450** was verified. |
 
 Task 3 browser breakdown:
 
@@ -154,10 +160,12 @@ Task 4 evidence:
 
 The shared configuration enables `screenshot: 'only-on-failure'`. Playwright writes automatic failure screenshots under the ignored `test-results/` directory; the existing Chromium failure screenshot was copied to `screenshots/task4/test-failed-1.png` as committed evidence.
 
+The shared configuration also enables `video: 'retain-on-failure'`. Playwright records during the test, keeps the video for failed tests, and discards it for successful tests. Generated videos stay under `test-results/`. The Task 5 recording was copied to a tracked location as evidence. [Recorded Chromium failure](tests/task5/video.webm)
+
 Commands that include the intentional failure return a failing test exit status. Running Task 4 across all three configured browsers can produce one intentional failure per browser; the recorded three-test Task 4 result is separate from the earlier 24-execution Task 3 run.
 
 Manual screenshot tests use fixed output paths. Running them again overwrites those files, and parallel browser executions can target the same paths. Use a single browser project when regenerating manual evidence.
 
 Execution times and live-site behavior can vary with network conditions, browser versions, and machine resources. Preserve the recorded results as historical training evidence.
 
-The existing `trace: 'on-first-retry'` setting does not mark Task 6 complete. Video recording and mobile emulation exercises, the final practical part, and review questions remain pending.
+The Trace Viewer and mobile emulation exercises, the final practical part, and the review questions remain pending.
