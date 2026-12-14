@@ -24,7 +24,7 @@ The repository currently contains completed work for Tasks 1–5. The remaining 
 | --- | --- |
 | TypeScript | Test implementation and typed browser APIs |
 | Playwright Test | Test execution, assertions, routing, and reports |
-| Chromium, Firefox, WebKit | Desktop browser coverage |
+| Chromium, Firefox, WebKit | Desktop browser coverage and mobile emulation through Mobile Chrome and Mobile Safari |
 | Node.js and npm | Runtime and dependency management |
 | Git and GitHub | Version control and training evidence |
 
@@ -57,10 +57,16 @@ The installed dependency versions are recorded in [package-lock.json](package-lo
 │   ├── task5/
 │   │   ├── README.md
 │   │   └── video.webm
-│   └── task6/
+│   ├── task6/
+│   │   ├── README.md
+│   │   ├── trace-viewer-report.png
+│   │   └── network-report.png
+│   └── task7/
 │       ├── README.md
-│       ├── trace-viewer-report.png
-│       └── network-report.png
+│       ├── mobile-tasks.spec.ts
+│       ├── android-report.png
+│       ├── iphone-report.png
+│       └── category-test-report.png
 └── screenshots/
     ├── screenshot.png
     └── task4/
@@ -98,6 +104,7 @@ Run these commands from the project root. The project has no custom npm test scr
 | Run Chromium only | `npx playwright test --project=chromium` |
 | Run Firefox only | `npx playwright test --project=firefox` |
 | Run WebKit only | `npx playwright test --project=webkit` |
+| Run the Task 7 category test on desktop Chromium and both mobile projects | `npx playwright test tests/task7/mobile-tasks.spec.ts --project=chromium --project="Mobile Chrome" --project="Mobile Safari"` |
 | Run Task 1 on Chromium | `npx playwright test tests/network.spec.ts tests/task1/ --project=chromium` |
 | Run Task 2 on Chromium | `npx playwright test tests/mocking.spec.ts tests/task2/ --project=chromium` |
 | Run the three Task 2 practical tests | `npx playwright test tests/task2/ --project=chromium` |
@@ -107,10 +114,10 @@ Run these commands from the project root. The project has no custom npm test scr
 | Run with a visible browser | `npx playwright test --project=chromium --headed` |
 | Open the latest local HTML report | `npx playwright show-report` |
 
-To run the eight tests per browser represented by the recorded Task 3 results, select the pre-Task 4 test files:
+To reproduce the scope of the recorded Task 3 results, select the eight tests and the three desktop projects.
 
 ```bash
-npx playwright test tests/example.spec.ts tests/network.spec.ts tests/mocking.spec.ts tests/task1/ tests/task2/
+npx playwright test tests/example.spec.ts tests/network.spec.ts tests/mocking.spec.ts tests/task1/ tests/task2/ --project=chromium --project=firefox --project=webkit
 ```
 
 Task 3 uses the shared browser projects; its folder contains documentation and report screenshots rather than a separate test specification. Running the entire current suite also includes the later Task 4 screenshot tests and therefore has a different test count.
@@ -123,7 +130,7 @@ Task 3 uses the shared browser projects; its folder contains documentation and r
 - [x] **Task 4: Screenshots in Tests — Completed.** [Manual screenshot example](tests/screenshots.spec.ts); [practical screenshot tests](tests/task4/screenshots-tasks.spec.ts).
 - [x] **Task 5: Video Recording — Completed.** [Task 5 implementation and verification](tests/task5/README.md) and [recorded video](tests/task5/video.webm).
 - [x] **Task 6: Trace Viewer — Completed.** [Retry and trace analysis](tests/task6/README.md), [Trace Viewer report](tests/task6/trace-viewer-report.png), and [network report](tests/task6/network-report.png).
-- [ ] **Task 7: Mobile Emulation — Pending.**
+- [x] **Task 7: Mobile Emulation — Completed.** [Mobile emulation results](tests/task7/README.md) and [category test](tests/task7/mobile-tasks.spec.ts).
 - [ ] **Final Practical Part — Pending.**
 - [ ] **Review Questions — Pending.**
 
@@ -139,6 +146,7 @@ These are the recorded training results, not the output of a new execution perfo
 | Task 4 — Screenshots in Tests | **2 tests passed and 1 intentionally failed in 10.6 seconds.** Manual and automatic screenshots were successfully saved. |
 | Task 5 — Video Recording | The Chromium test intentionally failed in **7.8 seconds**. The expected title was `Wrong Title` and the actual title was `Swag Labs`. The screenshot and video were saved successfully. The **7.32-second WebM** recording at **800 × 450** was verified. |
 | Task 6 — Trace Viewer | The initial run intentionally failed in **7.2 seconds** and the first retry intentionally failed in **7.3 seconds**. The trace was generated on that retry. **7 GET** requests returned **200** and **2 POST** requests returned **401**. The assertion failed because the intentionally incorrect expected title `Wrong Title` differed from `Swag Labs`. |
+| Task 7 — Mobile Emulation | **27 selected final executions**, with **25 passed**, **2 intentional failures**, **0 unexpected failures**, and **0 confirmed mobile-specific bugs**. |
 
 Task 3 browser breakdown:
 
@@ -160,6 +168,17 @@ Task 4 evidence:
 - [Login button element](screenshots/task4/login-button.png)
 - [Automatic failure screenshot](screenshots/task4/test-failed-1.png)
 
+Task 7 results by project and selection
+
+| Selection | Passed | Intentional failures |
+| --- | ---: | ---: |
+| Android (Mobile Chrome, Pixel 5) | 11 | 1 |
+| iPhone (Mobile Safari, iPhone 12) | 11 | 1 |
+| Category test (desktop Chromium and both mobile projects) | 3 | 0 |
+| **Total** | **25** | **2** |
+
+The initial disk space error was an environment failure. Freeing storage and using one worker resolved it before the counted final runs. [Android report](tests/task7/android-report.png), [iPhone report](tests/task7/iphone-report.png), and [category test report](tests/task7/category-test-report.png).
+
 ## Important Testing Notes
 
 **The intentionally failing Task 4 test is required to demonstrate automatic screenshots on failure. It is not an application defect.** The test deliberately expects the page title `Wrong Title`, which does not match the actual page title. The assertion remains intentionally incorrect.
@@ -168,7 +187,7 @@ The shared configuration enables `screenshot: 'only-on-failure'`. Playwright wri
 
 The shared configuration also enables `video: 'retain-on-failure'`. Playwright records during the test, keeps the video for failed tests, and discards it for successful tests. Generated videos stay under `test-results/`. The Task 5 recording was copied to a tracked location as evidence. [Recorded Chromium failure](tests/task5/video.webm)
 
-Commands that include the intentional failure return a failing test exit status. Running Task 4 across all three configured browsers can produce one intentional failure per browser; the recorded three-test Task 4 result is separate from the earlier 24-execution Task 3 run.
+Commands that include the intentional failure return a failing test exit status. Task 4 can produce one intentional failure per selected project. The recorded three-test Task 4 result is separate from the earlier 24-execution Task 3 run.
 
 Manual screenshot tests use fixed output paths. Running them again overwrites those files, and parallel browser executions can target the same paths. Use a single browser project when regenerating manual evidence.
 
@@ -176,4 +195,4 @@ Execution times and live-site behavior can vary with network conditions, browser
 
 The Task 6 trace archive is stored locally and excluded from Git because it contains request data. The published screenshots preserve the assertion and network evidence.
 
-The mobile emulation exercise, the final practical part, and the review questions remain pending.
+The final practical part and the review questions remain pending.
