@@ -6,6 +6,7 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/tests/task6/trace.zip
 
 # Local secrets and credentials
 .env

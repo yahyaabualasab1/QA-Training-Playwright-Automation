@@ -15,7 +15,8 @@ The repository currently contains completed work for Tasks 1–5. The remaining 
 - Execute tests across Chromium, Firefox, and WebKit.
 - Capture full-page and element screenshots and preserve automatic failure evidence.
 - Record video and retain it when a test fails.
-- Continue with trace analysis and mobile emulation in future tasks.
+- Use the Trace Viewer to inspect a failed assertion and review network activity.
+- Continue with mobile emulation in a future task.
 
 ## Technologies Used
 
@@ -53,9 +54,13 @@ The installed dependency versions are recorded in [package-lock.json](package-lo
 │   │   └── multi-browser-report2.png
 │   ├── task4/
 │   │   └── screenshots-tasks.spec.ts
-│   └── task5/
+│   ├── task5/
+│   │   ├── README.md
+│   │   └── video.webm
+│   └── task6/
 │       ├── README.md
-│       └── video.webm
+│       ├── trace-viewer-report.png
+│       └── network-report.png
 └── screenshots/
     ├── screenshot.png
     └── task4/
@@ -117,7 +122,7 @@ Task 3 uses the shared browser projects; its folder contains documentation and r
 - [x] **Task 3: Multi-Browser Testing — Completed.** [Results and evidence](tests/task3/README.md); [browser configuration](playwright.config.ts).
 - [x] **Task 4: Screenshots in Tests — Completed.** [Manual screenshot example](tests/screenshots.spec.ts); [practical screenshot tests](tests/task4/screenshots-tasks.spec.ts).
 - [x] **Task 5: Video Recording — Completed.** [Task 5 implementation and verification](tests/task5/README.md) and [recorded video](tests/task5/video.webm).
-- [ ] **Task 6: Trace Viewer — Pending.**
+- [x] **Task 6: Trace Viewer — Completed.** [Retry and trace analysis](tests/task6/README.md), [Trace Viewer report](tests/task6/trace-viewer-report.png), and [network report](tests/task6/network-report.png).
 - [ ] **Task 7: Mobile Emulation — Pending.**
 - [ ] **Final Practical Part — Pending.**
 - [ ] **Review Questions — Pending.**
@@ -133,6 +138,7 @@ These are the recorded training results, not the output of a new execution perfo
 | Task 3 — Multi-Browser Testing | All 24 test executions passed across Chromium, Firefox, and WebKit in **32.4 seconds**; **0 failed**. |
 | Task 4 — Screenshots in Tests | **2 tests passed and 1 intentionally failed in 10.6 seconds.** Manual and automatic screenshots were successfully saved. |
 | Task 5 — Video Recording | The Chromium test intentionally failed in **7.8 seconds**. The expected title was `Wrong Title` and the actual title was `Swag Labs`. The screenshot and video were saved successfully. The **7.32-second WebM** recording at **800 × 450** was verified. |
+| Task 6 — Trace Viewer | The initial run intentionally failed in **7.2 seconds** and the first retry intentionally failed in **7.3 seconds**. The trace was generated on that retry. **7 GET** requests returned **200** and **2 POST** requests returned **401**. The assertion failed because the intentionally incorrect expected title `Wrong Title` differed from `Swag Labs`. |
 
 Task 3 browser breakdown:
 
@@ -168,4 +174,6 @@ Manual screenshot tests use fixed output paths. Running them again overwrites th
 
 Execution times and live-site behavior can vary with network conditions, browser versions, and machine resources. Preserve the recorded results as historical training evidence.
 
-The Trace Viewer and mobile emulation exercises, the final practical part, and the review questions remain pending.
+The Task 6 trace archive is stored locally and excluded from Git because it contains request data. The published screenshots preserve the assertion and network evidence.
+
+The mobile emulation exercise, the final practical part, and the review questions remain pending.
