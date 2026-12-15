@@ -6,7 +6,7 @@
 
 This TypeScript project contains practical Playwright automation exercises completed during the ITG QA Engineering Training Program. It demonstrates network inspection, API response mocking, testing across desktop browsers, screenshot capture, and video recording on failure.
 
-The repository currently contains completed work for Tasks 1–5. The remaining training activities are pending.
+The repository contains completed work for Tasks 1–7 and the Final Practical. Review Questions are pending.
 
 ## Training Objectives
 
@@ -61,12 +61,16 @@ The installed dependency versions are recorded in [package-lock.json](package-lo
 │   │   ├── README.md
 │   │   ├── trace-viewer-report.png
 │   │   └── network-report.png
-│   └── task7/
+│   ├── task7/
+│   │   ├── README.md
+│   │   ├── mobile-tasks.spec.ts
+│   │   ├── android-report.png
+│   │   ├── iphone-report.png
+│   │   └── category-test-report.png
+│   └── final-practical/
 │       ├── README.md
-│       ├── mobile-tasks.spec.ts
-│       ├── android-report.png
-│       ├── iphone-report.png
-│       └── category-test-report.png
+│       ├── advanced-suite.spec.ts
+│       └── evidence/
 └── screenshots/
     ├── screenshot.png
     └── task4/
@@ -131,7 +135,7 @@ Task 3 uses the shared browser projects; its folder contains documentation and r
 - [x] **Task 5: Video Recording — Completed.** [Task 5 implementation and verification](tests/task5/README.md) and [recorded video](tests/task5/video.webm).
 - [x] **Task 6: Trace Viewer — Completed.** [Retry and trace analysis](tests/task6/README.md), [Trace Viewer report](tests/task6/trace-viewer-report.png), and [network report](tests/task6/network-report.png).
 - [x] **Task 7: Mobile Emulation — Completed.** [Mobile emulation results](tests/task7/README.md) and [category test](tests/task7/mobile-tasks.spec.ts).
-- [ ] **Final Practical Part — Pending.**
+- [x] **Final Practical Part — Completed.** [Advanced test suite](tests/final-practical/advanced-suite.spec.ts) and [results and evidence](tests/final-practical/README.md).
 - [ ] **Review Questions — Pending.**
 
 ## Test Execution Results
@@ -147,6 +151,7 @@ These are the recorded training results, not the output of a new execution perfo
 | Task 5 — Video Recording | The Chromium test intentionally failed in **7.8 seconds**. The expected title was `Wrong Title` and the actual title was `Swag Labs`. The screenshot and video were saved successfully. The **7.32-second WebM** recording at **800 × 450** was verified. |
 | Task 6 — Trace Viewer | The initial run intentionally failed in **7.2 seconds** and the first retry intentionally failed in **7.3 seconds**. The trace was generated on that retry. **7 GET** requests returned **200** and **2 POST** requests returned **401**. The assertion failed because the intentionally incorrect expected title `Wrong Title` differed from `Swag Labs`. |
 | Task 7 — Mobile Emulation | **27 selected final executions**, with **25 passed**, **2 intentional failures**, **0 unexpected failures**, and **0 confirmed mobile-specific bugs**. |
+| Final Practical — Advanced Test Suite | **30 executions** in **2.2 minutes**. All functional tests passed across Chromium, Firefox, WebKit, Mobile Chrome, and Mobile Safari. The report recorded **25 passed**, **5 intentional assertion failures**, **0 flaky**, and **0 skipped**. Firefox separately reported `ENOSPC` during artifact generation. |
 
 Task 3 browser breakdown:
 
@@ -195,4 +200,6 @@ Execution times and live-site behavior can vary with network conditions, browser
 
 The Task 6 trace archive is stored locally and excluded from Git because it contains request data. The published screenshots preserve the assertion and network evidence.
 
-The final practical part and the review questions remain pending.
+The full Final Practical HTML report and original Chromium trace are retained locally. Reviewed screenshots and the failure video are linked in the [Final Practical results](tests/final-practical/README.md).
+
+Review Questions remain pending.

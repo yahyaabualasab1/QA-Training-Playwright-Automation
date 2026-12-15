@@ -7,6 +7,8 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 /tests/task6/trace.zip
+/tests/final-practical/evidence/trace.zip
+/final-html-report/
 
 # Local secrets and credentials
 .env
